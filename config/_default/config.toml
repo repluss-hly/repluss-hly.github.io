@@ -2,7 +2,7 @@ baseURL = "https://repluss-hly.github.io/"
 locale = "zh-cn"
 defaultContentLanguage = "zh"
 hasCJKLanguage = true
-title = "博客"
+title = "YH's blogs"
 enableRobotsTXT = true
 enableGitInfo = false
 

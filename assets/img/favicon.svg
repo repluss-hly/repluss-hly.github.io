@@ -6,5 +6,5 @@
     </linearGradient>
   </defs>
   <rect x="4" y="4" width="56" height="56" rx="16" fill="url(#bg)" stroke="#08695F" stroke-opacity="0.24" stroke-width="2"/>
-  <text x="32" y="41" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="28" font-weight="700" fill="#08695F">博</text>
+  <text x="32" y="40" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, Segoe UI, sans-serif" font-size="24" font-weight="700" letter-spacing="-0.5" fill="#08695F">YH</text>
 </svg>

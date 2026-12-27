@@ -15,7 +15,7 @@ SortBy = "default"
     emoji = ""
     subtitle = "技术记录、科研笔记与日常折腾"
     avatar = ""
-    mark = "博"
+    mark = "YH"
 
 [article]
     headingAnchor = true
