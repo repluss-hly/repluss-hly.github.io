@@ -1,0 +1,48 @@
+{{- $image := partial "helper/image" (dict "Resources" .Page.Resources "Image" .Destination "Context" .Page) -}}
+{{- $alt := .PlainText | safeHTML -}}
+{{- $rawTitle := .Title -}}
+{{- $customWidth := "" -}}
+{{- $captionTitle := $rawTitle -}}
+
+{{- if hasPrefix $rawTitle "w=" -}}
+    {{- $parts := split $rawTitle "|" -}}
+    {{- $wPart := strings.TrimPrefix "w=" (strings.TrimSpace (index $parts 0)) -}}
+    {{- if findRE "^[0-9]{2,4}$" $wPart -}}
+        {{- $customWidth = $wPart -}}
+        {{- if gt (len $parts) 1 -}}
+            {{- $captionTitle = strings.TrimSpace (delimit (after 1 $parts) "|") -}}
+        {{- else -}}
+            {{- $captionTitle = "" -}}
+        {{- end -}}
+    {{- end -}}
+{{- end -}}
+
+{{- $title := $captionTitle | markdownify -}}
+{{- $galleryImage := and $image.Height $image.Width -}}
+
+{{- $attributes := dict -}}
+{{- if $galleryImage -}}
+    {{- $attributes = (dict
+        "data-flex-grow" (div (mul $image.Width 100) $image.Height)
+        "data-flex-basis" (printf "%dpx" (div (mul $image.Width 240) $image.Height))
+    ) -}}
+{{- end -}}
+{{- if $customWidth -}}
+    {{- $attributes = merge $attributes (dict "style" (printf "max-width: %spx; width: 100%%; height: auto;" $customWidth)) -}}
+{{- end -}}
+
+{{ partial "helper/responsive-image" (dict
+    "Resource" $image.Resource
+    "Widths" (cond .Page.Site.Params.ImageProcessing.Content.Enabled .Page.Site.Params.ImageProcessing.Content.Widths nil)
+    "Attributes" (merge $attributes (dict
+        "src" $image.Permalink
+        "width" $image.Width
+        "height" $image.Height
+        "alt" $alt
+        "title" $title
+        "data-title-escaped" ($title | htmlEscape)
+        "class" (cond $galleryImage "gallery-image" "")
+        "loading" "lazy"
+        "sizes" "(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, 760px"
+    ))
+) }}

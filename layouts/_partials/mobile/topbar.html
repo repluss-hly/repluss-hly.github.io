@@ -1,0 +1,66 @@
+{{- $searchPage := index (first 1 (where .Site.Pages "Layout" "==" "search")) 0 -}}
+{{- $hasTOC := and .IsPage (ge (len .TableOfContents) 100) (ne .Params.toc false) -}}
+<header class="mobile-glass-bar" aria-label="移动端导航">
+    <div class="mobile-glass-bar__inner">
+        <a class="mobile-glass-bar__brand" href="{{ .Site.Home.RelPermalink }}">
+            {{- with .Site.Params.sidebar.avatar -}}
+                {{- $avatar := partial "helper/image" (dict "Image" . "Resources" resources "Context" $) -}}
+                {{- if $avatar -}}
+                    <img src="{{ $avatar.Permalink }}" alt="{{ $.Site.Title }}" class="mobile-glass-bar__avatar" width="26" height="26" />
+                {{- end -}}
+            {{- else -}}
+                <span class="mobile-glass-bar__mark">{{ default (substr .Site.Title 0 1) .Site.Params.sidebar.mark }}</span>
+            {{- end -}}
+            <span class="mobile-glass-bar__title">{{ .Site.Title }}</span>
+        </a>
+
+        <div class="mobile-glass-bar__actions">
+            {{- with $searchPage -}}
+            <a class="mobile-bar-btn" href="{{ .RelPermalink }}" aria-label="搜索" title="搜索">
+                {{ partial "helper/icon" "search" }}
+            </a>
+            {{- end -}}
+
+            {{- if $hasTOC -}}
+            <button type="button" class="mobile-bar-btn" id="mobile-toc-toggle" aria-expanded="false" aria-controls="mobile-toc-drawer" aria-label="文章目录" title="文章目录">
+                {{ partial "helper/icon" "hash" }}
+            </button>
+            {{- end -}}
+
+            {{- if .Site.Params.colorScheme.toggle -}}
+            <button type="button" class="mobile-bar-btn" id="mobile-theme-toggle" aria-label="切换明暗模式" title="切换明暗模式">
+                {{ partial "helper/icon" "toggle-left" }}
+                {{ partial "helper/icon" "toggle-right" }}
+            </button>
+            {{- end -}}
+
+            <button type="button" class="mobile-bar-btn mobile-bar-btn--menu" id="mobile-menu-toggle" aria-expanded="false" aria-controls="mobile-nav-drawer" aria-label="展开菜单" title="展开菜单">
+                <span class="mobile-menu-lines" aria-hidden="true"><span></span><span></span><span></span></span>
+            </button>
+        </div>
+    </div>
+
+    <nav class="mobile-glass-drawer" id="mobile-nav-drawer" hidden aria-label="站点导航">
+        <ul class="mobile-nav-list">
+            {{- $currentPage := . -}}
+            {{- range .Site.Menus.main -}}
+                {{- $active := or (eq $currentPage.RelPermalink .URL) (or ($currentPage.HasMenuCurrent "main" .) ($currentPage.IsMenuCurrent "main" .)) -}}
+                <li class="{{ if $active }}is-current{{ end }}">
+                    <a href="{{ .URL }}" {{ if .Params.newTab }}target="_blank" rel="noopener"{{ end }}>
+                        {{ with .Params.Icon }}{{ partial "helper/icon" . }}{{ end }}
+                        <span>{{ .Name }}</span>
+                    </a>
+                </li>
+            {{- end -}}
+        </ul>
+    </nav>
+
+    {{- if $hasTOC -}}
+    <div class="mobile-glass-drawer mobile-toc-drawer" id="mobile-toc-drawer" hidden>
+        <div class="mobile-toc-drawer__head">文章目录</div>
+        <nav class="toc-nav mobile-toc-nav" aria-label="文章目录">
+            {{ partial "article/components/toc" . | safeHTML }}
+        </nav>
+    </div>
+    {{- end -}}
+</header>

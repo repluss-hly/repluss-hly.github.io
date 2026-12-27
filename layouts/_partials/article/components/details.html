@@ -1,0 +1,76 @@
+{{- $IsList := .IsList -}}
+{{- $Page := .Page -}}
+<div class="article-details">
+    {{- if $Page.Params.categories -}}
+    <header class="article-category">
+        {{- range ($Page.GetTerms "categories") -}}
+            <a href="{{ .RelPermalink }}" class="category-badge">
+                {{- .LinkTitle -}}
+            </a>
+        {{- end -}}
+    </header>
+    {{- end -}}
+
+    <div class="article-title-wrapper">
+        {{- if $IsList -}}
+        <h2 class="article-title">
+            <a href="{{ $Page.RelPermalink }}">{{- $Page.Title -}}</a>
+        </h2>
+        {{- else -}}
+        <h1 class="article-title">
+            {{- $Page.Title -}}
+        </h1>
+        {{- end -}}
+
+        {{- $summary := $Page.Description -}}
+        {{- if and $IsList (not $summary) -}}
+            {{- $plain := $Page.Plain | strings.TrimSpace -}}
+            {{- if gt (len $plain) 0 -}}
+                {{- $summary = $plain | truncate 110 -}}
+            {{- end -}}
+        {{- end -}}
+        {{- with $summary -}}
+        <p class="article-subtitle">{{- . -}}</p>
+        {{- end -}}
+    </div>
+
+    {{- $showReadingTime := $Page.Params.readingTime | default ($Page.Site.Params.article.readingTime) -}}
+    {{- $showDate := not $Page.Date.IsZero -}}
+    {{- $showTime := or $showDate $showReadingTime -}}
+    {{- $tags := $Page.GetTerms "tags" -}}
+    {{- $showTags := and $Page.Site.Params.Article.List.ShowTags $tags $IsList -}}
+
+    {{- if or $showTime $showTags -}}
+    <footer class="article-meta">
+        {{- if $showTime -}}
+            <div class="inline-meta">
+                {{- if $showDate -}}
+                    <span class="meta-item">
+                        {{ partial "helper/icon" "date" }}
+                        <time class="article-time--published" datetime='{{ $Page.Date.Format "2006-01-02T15:04:05Z07:00" }}'>
+                            {{- $Page.Date | time.Format $Page.Site.Params.dateFormat.published -}}
+                        </time>
+                    </span>
+                {{- end -}}
+
+                {{- if $showReadingTime -}}
+                    <span class="meta-item">
+                        {{ partial "helper/icon" "clock" }}
+                        <time class="article-time--reading">
+                            {{ T "article.readingTime" $Page.ReadingTime }}
+                        </time>
+                    </span>
+                {{- end -}}
+            </div>
+        {{- end -}}
+
+        {{- if $showTags -}}
+            <div class="article-tags inline-meta">
+                {{- range (first 4 $tags) -}}
+                    <a href="{{ .RelPermalink }}" class="tag-chip">#{{ .LinkTitle }}</a>
+                {{- end -}}
+            </div>
+        {{- end -}}
+    </footer>
+    {{- end -}}
+</div>

@@ -1,0 +1,22 @@
+{{ define "main" }}
+    {{- $pages := partial "helper/pages.html" . -}}
+    {{- if eq (len $pages) 0 -}}
+        <section class="empty-state-card">
+            <h2>暂无已发布文章</h2>
+            <p>站点已完成初始化并可正常运行。在 Obsidian 对应分类目录写好笔记、添加 <code>publish: true</code> 后，运行发布脚本即可推送更新。</p>
+        </section>
+    {{- else -}}
+        {{- $paginator := partial "helper/paginator.html" . -}}
+        <section class="article-list">
+            {{ range $paginator.Pages }}
+                {{ partial "article-list/default" . }}
+            {{ end }}
+        </section>
+        {{- partial "pagination.html" . -}}
+    {{- end -}}
+    {{- partial "footer/footer" . -}}
+{{ end }}
+
+{{ define "right-sidebar" }}
+    {{ partial "sidebar/right.html" (dict "Context" . "Scope" "homepage") }}
+{{ end }}

@@ -1,0 +1,19 @@
+# Hugo build & cache
+/public/
+/resources/
+/.hugo_build.lock
+/hugo_stats.json
+
+# Local preview / staging / isolated fixtures
+/.preview/
+/.staging/
+/.tmp/
+
+# Local machine config & private state (never commit)
+/scripts/.local/
+*.local.json
+
+# OS & editor junk
+.DS_Store
+Thumbs.db
+*.log

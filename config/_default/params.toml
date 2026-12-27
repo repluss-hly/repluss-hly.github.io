@@ -1,0 +1,59 @@
+mainSections = ["post"]
+rssFullContent = true
+favicon = "img/favicon.svg"
+SortBy = "default"
+
+[footer]
+    since = 2026
+    customText = ""
+
+[dateFormat]
+    published = "2006-01-02"
+    lastUpdated = "2006-01-02"
+
+[sidebar]
+    emoji = ""
+    subtitle = "技术记录、科研笔记与日常折腾"
+    avatar = ""
+    mark = "博"
+
+[article]
+    headingAnchor = true
+    math = true
+    toc = true
+    readingTime = true
+
+    [article.list]
+        showTags = true
+
+    [article.license]
+        enabled = false
+        default = ""
+
+[widgets]
+    homepage = [
+        { type = "search" },
+        { type = "archives", params = { limit = 6 } },
+        { type = "categories", params = { limit = 10 } },
+    ]
+    page = [
+        { type = "toc" },
+    ]
+
+[colorScheme]
+    toggle = true
+    default = "auto"
+
+[comments]
+    enabled = false
+    provider = ""
+
+[categoryOrder]
+    order = [
+        "技术分享",
+        "算法与数据结构",
+        "科研笔记",
+        "项目实践",
+        "折腾笔记",
+        "生活随笔",
+    ]

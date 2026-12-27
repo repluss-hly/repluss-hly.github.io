@@ -1,0 +1,37 @@
+{{ define "body-class" }}template-archives{{ end }}
+{{ define "main" }}
+    {{ $pages := partial "helper/pages.html" .Site.Home }}
+
+    <header class="page-intro">
+        <h1 class="page-intro__title">归档</h1>
+        <p class="page-intro__meta">共 {{ len $pages }} 篇文章，按年份倒序排列</p>
+    </header>
+
+    {{ if eq (len $pages) 0 }}
+        <section class="empty-state-card">
+            <h2>还没有公开文章</h2>
+            <p>在 Obsidian 六个内容目录的笔记属性中添加 <code>publish: true</code> 并运行发布脚本后，文章会出现在这里。</p>
+        </section>
+    {{ else }}
+        {{ range $pages.GroupByDate "2006" }}
+        {{ $id := lower (replace .Key " " "-") }}
+        <section class="archives-group" id="{{ $id }}">
+            <h2 class="archives-date section-title">
+                <a href="{{ $.RelPermalink }}#{{ $id }}">{{ .Key }}</a>
+                <span class="archives-year-count">{{ len .Pages }} 篇</span>
+            </h2>
+            <div class="article-list--compact">
+                {{ range .Pages }}
+                    {{ partial "article-list/compact" . }}
+                {{ end }}
+            </div>
+        </section>
+        {{ end }}
+    {{ end }}
+
+    {{ partialCached "footer/footer" . }}
+{{ end }}
+
+{{ define "right-sidebar" }}
+    {{ partial "sidebar/right.html" (dict "Context" . "Scope" "homepage") }}
+{{ end }}

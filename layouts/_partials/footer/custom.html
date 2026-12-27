@@ -1,0 +1,97 @@
+<script>
+(function () {
+    // 1. Sliding Liquid Glass Nav Lens (text stays crisp & unstretched)
+    const nav = document.querySelector('#main-menu[data-glass-nav]');
+    const lens = nav ? nav.querySelector('.nav-lens-indicator') : null;
+    const navItems = nav ? Array.from(nav.querySelectorAll('.menu-nav-item')) : [];
+    const currentItem = navItems.find((el) => el.classList.contains('current')) || null;
+
+    function placeLens(target, instant) {
+        if (!lens || !nav) return;
+        if (!target || window.innerWidth < 768) {
+            lens.classList.remove('is-visible');
+            return;
+        }
+        const y = target.offsetTop;
+        const h = target.offsetHeight;
+        if (instant) {
+            lens.style.transition = 'none';
+        }
+        lens.style.height = h + 'px';
+        lens.style.transform = 'translate3d(0,' + y + 'px,0)';
+        lens.classList.add('is-visible');
+        if (instant) {
+            void lens.offsetHeight;
+            lens.style.transition = '';
+        }
+    }
+
+    if (nav && lens) {
+        placeLens(currentItem, true);
+        navItems.forEach((item) => {
+            item.addEventListener('mouseenter', () => placeLens(item, false));
+            item.addEventListener('focusin', () => placeLens(item, false));
+        });
+        nav.addEventListener('mouseleave', () => placeLens(currentItem, false));
+        nav.addEventListener('focusout', (e) => {
+            if (!nav.contains(e.relatedTarget)) placeLens(currentItem, false);
+        });
+        window.addEventListener('resize', () => placeLens(currentItem, true));
+    }
+
+    // 2. Keyboard support on dark-mode toggle
+    const darkToggle = document.getElementById('dark-mode-toggle');
+    if (darkToggle) {
+        darkToggle.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                darkToggle.click();
+            }
+        });
+    }
+
+    // 3. Mobile slim Liquid Glass topbar controls
+    const menuBtn = document.getElementById('mobile-menu-toggle');
+    const menuDrawer = document.getElementById('mobile-nav-drawer');
+    const tocBtn = document.getElementById('mobile-toc-toggle');
+    const tocDrawer = document.getElementById('mobile-toc-drawer');
+    const mobileThemeBtn = document.getElementById('mobile-theme-toggle');
+
+    function setDrawer(btn, drawer, open) {
+        if (!btn || !drawer) return;
+        drawer.hidden = !open;
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        btn.classList.toggle('is-active', open);
+    }
+
+    if (menuBtn && menuDrawer) {
+        menuBtn.addEventListener('click', () => {
+            const next = menuDrawer.hidden;
+            setDrawer(tocBtn, tocDrawer, false);
+            setDrawer(menuBtn, menuDrawer, next);
+        });
+    }
+
+    if (tocBtn && tocDrawer) {
+        tocBtn.addEventListener('click', () => {
+            const next = tocDrawer.hidden;
+            setDrawer(menuBtn, menuDrawer, false);
+            setDrawer(tocBtn, tocDrawer, next);
+        });
+        tocDrawer.querySelectorAll('a').forEach((link) => {
+            link.addEventListener('click', () => setDrawer(tocBtn, tocDrawer, false));
+        });
+    }
+
+    if (mobileThemeBtn && darkToggle) {
+        mobileThemeBtn.addEventListener('click', () => darkToggle.click());
+    }
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+            setDrawer(menuBtn, menuDrawer, false);
+            setDrawer(tocBtn, tocDrawer, false);
+        }
+    });
+})();
+</script>

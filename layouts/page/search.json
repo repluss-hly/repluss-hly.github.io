@@ -1,0 +1,26 @@
+{{- $pages := partial "helper/pages.html" .Site.Home -}}
+{{- $result := slice -}}
+
+{{- range $pages -}}
+    {{- $metaTerms := slice -}}
+    {{- with .Description -}}{{- $metaTerms = $metaTerms | append . -}}{{- end -}}
+    {{- with .Params.categories -}}{{- $metaTerms = $metaTerms | append (delimit . " ") -}}{{- end -}}
+    {{- with .Params.tags -}}{{- $metaTerms = $metaTerms | append (delimit . " ") -}}{{- end -}}
+    {{- with .Keywords -}}{{- $metaTerms = $metaTerms | append (delimit . " ") -}}{{- end -}}
+
+    {{- $plain := .Plain | strings.TrimSpace -}}
+    {{- if gt (len $metaTerms) 0 -}}
+        {{- $plain = printf "%s\n%s" $plain (delimit $metaTerms " ") -}}
+    {{- end -}}
+
+    {{- $data := dict "title" .Title "date" .Date "permalink" .RelPermalink "content" $plain -}}
+
+    {{- $image := partial "helper/image" (dict "Image" .Params.image "Resources" .Resources "Context" .) -}}
+    {{- if $image -}}
+        {{- $data = merge $data (dict "image" $image.Permalink) -}}
+    {{- end -}}
+
+    {{- $result = $result | append $data -}}
+{{- end -}}
+
+{{ jsonify $result }}

@@ -1,0 +1,39 @@
+{{- $context := .Context -}}
+{{- $taxonomy := $context.Site.Taxonomies.categories -}}
+{{- if and $taxonomy (gt (len $taxonomy) 0) -}}
+    {{- $order := $context.Site.Params.categoryOrder.order | default slice -}}
+    {{- $ordered := slice -}}
+    {{- $seen := dict -}}
+
+    {{- range $name := $order -}}
+        {{- range $termName, $weightedPages := $taxonomy -}}
+            {{- if and (gt (len $weightedPages) 0) (eq $weightedPages.Page.Title $name) -}}
+                {{- $ordered = $ordered | append (dict "Page" $weightedPages.Page "Count" (len $weightedPages)) -}}
+                {{- $seen = merge $seen (dict $weightedPages.Page.Title true) -}}
+            {{- end -}}
+        {{- end -}}
+    {{- end -}}
+    {{- range $termName, $weightedPages := $taxonomy -}}
+        {{- if and (gt (len $weightedPages) 0) (not (index $seen $weightedPages.Page.Title)) -}}
+            {{- $ordered = $ordered | append (dict "Page" $weightedPages.Page "Count" (len $weightedPages)) -}}
+        {{- end -}}
+    {{- end -}}
+
+    {{- if gt (len $ordered) 0 -}}
+    <section class="widget widget-glass widget-categories">
+        <h2 class="widget-title section-title">
+            <a href="{{ "/categories/" | relURL }}">{{ T "widget.categoriesCloud.title" }}</a>
+        </h2>
+        <div class="widget-list-card">
+            {{- range $ordered -}}
+                <div class="widget-list-row">
+                    <a href="{{ .Page.RelPermalink }}">
+                        <span class="row-label">{{ .Page.Title }}</span>
+                        <span class="row-count">{{ .Count }}</span>
+                    </a>
+                </div>
+            {{- end -}}
+        </div>
+    </section>
+    {{- end -}}
+{{- end -}}

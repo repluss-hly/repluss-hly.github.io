@@ -1,0 +1,21 @@
+baseURL = "https://repluss-hly.github.io/"
+locale = "zh-cn"
+defaultContentLanguage = "zh"
+hasCJKLanguage = true
+title = "博客"
+enableRobotsTXT = true
+enableGitInfo = false
+
+[pagination]
+    pagerSize = 8
+
+[taxonomies]
+    category = "categories"
+    tag = "tags"
+
+[outputs]
+    home = ["HTML", "RSS"]
+    page = ["HTML"]
+    section = ["HTML", "RSS"]
+    taxonomy = ["HTML"]
+    term = ["HTML"]

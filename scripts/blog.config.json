@@ -1,0 +1,28 @@
+{
+  "vaultRelativePath": "../博客",
+  "attachmentFolder": "附件/图片",
+  "contentFolders": [
+    "技术分享",
+    "算法与数据结构",
+    "科研笔记",
+    "项目实践",
+    "折腾笔记",
+    "生活随笔"
+  ],
+  "excludedFolders": [
+    "草稿箱",
+    "附件",
+    "模板",
+    "备份"
+  ],
+  "imageExtensions": [
+    ".png",
+    ".jpg",
+    ".jpeg",
+    ".gif",
+    ".webp",
+    ".svg",
+    ".avif",
+    ".bmp"
+  ]
+}
